@@ -58,10 +58,23 @@ Files starting with `_` (like `_TEMPLATE.md`) are ignored by the build.
 ## Previewing locally before you push
 
 ```
+npm run sync
 npm run build
 npx serve public
 ```
 
 Then open the URL it prints. `npm run build` regenerates `public/` every time
 you run it, so re-run it after any edit.
+
+## Deploying safely without losing posts
+
+Posts created on `/admin.html` commit directly to GitHub (`origin/main`), so your
+local `/posts` folder can become outdated until you pull them down.
+
+- Run `npm run sync` to pull any new remote posts/images before editing locally.
+- Run `npm run deploy -- "your message"` to sync remote posts, verify the build,
+  commit your local changes, and push safely to GitHub (triggering Vercel).
+- `npm run build` automatically stops if your local branch is behind `origin/main`
+  so you cannot accidentally build or deploy a stale `/posts` folder.
+
 
